@@ -3,6 +3,7 @@ Auth
 Bugfix
 CMD
 CMR
+CMR's
 COGs
 COOKIEFILE
 COOKIEJAR
@@ -10,6 +11,7 @@ CloudFlare
 Codespaces
 DAAC
 DAACs
+DOI's
 EARTHDATA
 EDL
 EarthData
@@ -22,6 +24,8 @@ GRIB
 GeoTIFF
 Geotiff
 HDF
+HLS
+HLSL
 HTTPS
 JupyterHub
 LPDAAC
@@ -34,6 +38,7 @@ OAuth
 PCI
 POCLOUD
 PODAAC
+POSIXct
 QGIS
 STAC
 Terrabyte
