@@ -41,6 +41,14 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="earthdatalogin-development-version">earthdatalogin (development version)<a class="anchor" aria-label="anchor" href="#earthdatalogin-development-version"></a></h2>
+<div class="section level3">
+<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/edl_search.html">edl_search()</a></code> with an end date given without a time in <code>temporal</code> now includes that whole day, and converted as <code>T23:59:59Z</code> rather than as midnight at the start of the day. A date-only start still begins at <code>T00:00:00Z</code>. Previously, <code>c("2025-07-01", "2025-07-01")</code> returned no granules, and every date-only range left out a day. Times given explicitly in POSIXct <code>YYYY-MM-DDTHH:MM:SSZ</code> format are kept unchanged. Literal <code>NA</code>, string <code>"NA"</code> or <code>""</code> leave that end of the range open.</li>
+</ul></div>
+</div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.6" id="earthdatalogin-006">earthdatalogin 0.0.6<a class="anchor" aria-label="anchor" href="#earthdatalogin-006"></a></h2><p class="text-muted">CRAN release: 2026-11-18</p>
 <div class="section level3">
 <h3 id="breaking-changes-0-0-6">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-0-6"></a></h3>
