@@ -15,7 +15,7 @@ rstac package.  STAC return items can be more easily parsed as well."></head><bo
 
     <a class="navbar-brand me-2" href="../index.html">earthdatalogin</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,7 +45,7 @@ rstac package.  STAC return items can be more easily parsed as well."></head><bo
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Search for data products using the EarthData API</h1>
-      <small class="dont-index">Source: <a href="https://github.com/boettiger-lab/earthdatalogin/blob/v0.0.6/R/edl_search.R" class="external-link"><code>R/edl_search.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/boettiger-lab/earthdatalogin/blob/main/R/edl_search.R" class="external-link"><code>R/edl_search.R</code></a></small>
       <div class="d-none name"><code>edl_search.Rd</code></div>
     </div>
 
@@ -91,7 +91,7 @@ NASA and many other providers, and can be searched using the feature-rich
 
 
 <dt id="arg-doi">doi<a class="anchor" aria-label="anchor" href="#arg-doi"></a></dt>
-<dd><p>DOI for a dataset</p></dd>
+<dd><p>DOI for a dataset, e.g. "10.5067/HLS/HLSL30.002"</p></dd>
 
 
 <dt id="arg-daac">daac<a class="anchor" aria-label="anchor" href="#arg-daac"></a></dt>
@@ -103,7 +103,9 @@ NASA and many other providers, and can be searched using the feature-rich
 
 
 <dt id="arg-temporal">temporal<a class="anchor" aria-label="anchor" href="#arg-temporal"></a></dt>
-<dd><p>c("yyyy-mm-dd", "yyyy-mm-dd")</p></dd>
+<dd><p>c(start, end), e.g. c("yyyy-mm-dd", "yyyy-mm-dd"). Each
+element may be a "Date", a "POSIXct", or a character string. Strings with
+a time are passed to CMR unchanged. Use "NA" or "" for an open-ended range.</p></dd>
 
 
 <dt id="arg-bounding-box">bounding_box<a class="anchor" aria-label="anchor" href="#arg-bounding-box"></a></dt>

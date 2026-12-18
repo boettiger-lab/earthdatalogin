@@ -1,5 +1,33 @@
 # Changelog
 
+## earthdatalogin 0.0.7
+
+### Breaking changes
+
+- [`edl_search()`](https://boettiger-lab.github.io/earthdatalogin/reference/edl_search.md)
+  now includes the whole end day when the end of `temporal` is a date
+  with no time. A date-only end becomes `T23:59:59Z` and a date-only
+  start becomes `T00:00:00Z`. Previously CMR read both as midnight, so
+  `c("2025-07-01", "2025-07-01")` returned no granules and every
+  date-only range left out its last day. `Date` and `POSIXct` values are
+  accepted, `POSIXct` values are converted to UTC, and strings that
+  already have a time are passed to CMR unchanged. `NA`, `"NA"` or `""`
+  leave that end of the range open
+  ([\#42](https://github.com/boettiger-lab/earthdatalogin/issues/42),
+  [\#43](https://github.com/boettiger-lab/earthdatalogin/issues/43),
+  [@rupesh2](https://github.com/rupesh2)).
+
+### Minor improvements and fixes
+
+- [`edl_search()`](https://boettiger-lab.github.io/earthdatalogin/reference/edl_search.md)
+  can now search by `doi`. CMR’s granule search rejects `doi`, so
+  [`edl_search()`](https://boettiger-lab.github.io/earthdatalogin/reference/edl_search.md)
+  now looks up the DOI’s collection concept id and searches granules by
+  that
+  ([\#40](https://github.com/boettiger-lab/earthdatalogin/issues/40),
+  [\#41](https://github.com/boettiger-lab/earthdatalogin/issues/41),
+  [@rupesh2](https://github.com/rupesh2)).
+
 ## earthdatalogin 0.0.6
 
 CRAN release: 2026-11-18

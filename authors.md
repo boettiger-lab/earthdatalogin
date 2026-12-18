@@ -15,22 +15,25 @@
 - **Andy Teucher**. Contributor.
   [](https://orcid.org/0000-0002-7840-692X)
 
+- **Rupesh Shrestha**. Contributor.
+  [](https://orcid.org/0000-0002-3140-6623)
+
 - **[![Openscapes](https://nasa-openscapes.github.io/images/nasa-openscapes.png)](https://openscapes.org)**.
   Funder.
 
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/boettiger-lab/earthdatalogin/blob/v0.0.6/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/boettiger-lab/earthdatalogin/blob/main/DESCRIPTION)
 
 Boettiger C, López L, Panda Y, Lind B (2026). *earthdatalogin: NASA
-'EarthData' Access Utilities*. R package version 0.0.6,
+'EarthData' Access Utilities*. R package version 0.0.7,
 <https://boettiger-lab.github.io/earthdatalogin/>.
 
     @Manual{,
       title = {earthdatalogin: NASA 'EarthData' Access Utilities},
       author = {Carl Boettiger and Luis López and Yuvi Panda and Bri Lind},
       year = {2026},
-      note = {R package version 0.0.6},
+      note = {R package version 0.0.7},
       url = {https://boettiger-lab.github.io/earthdatalogin/},
     }

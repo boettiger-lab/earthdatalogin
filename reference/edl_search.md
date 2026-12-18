@@ -40,7 +40,7 @@ edl_search(
 
 - doi:
 
-  DOI for a dataset
+  DOI for a dataset, e.g. "10.5067/HLS/HLSL30.002"
 
 - daac:
 
@@ -52,7 +52,9 @@ edl_search(
 
 - temporal:
 
-  c("yyyy-mm-dd", "yyyy-mm-dd")
+  c(start, end), e.g. c("yyyy-mm-dd", "yyyy-mm-dd"). Each element may be
+  a "Date", a "POSIXct", or a character string. Strings with a time are
+  passed to CMR unchanged. Use "NA" or "" for an open-ended range.
 
 - bounding_box:
 
