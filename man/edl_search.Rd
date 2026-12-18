@@ -27,13 +27,15 @@ edl_search(
 
 \item{version}{dataset version}
 
-\item{doi}{DOI for a dataset}
+\item{doi}{DOI for a dataset, e.g. "10.5067/HLS/HLSL30.002"}
 
 \item{daac}{NSIDC or PODAAC}
 
 \item{provider}{particular to each DAAC, e.g. POCLOUD, LPDAAC etc.}
 
-\item{temporal}{c("yyyy-mm-dd", "yyyy-mm-dd")}
+\item{temporal}{c(start, end), e.g. c("yyyy-mm-dd", "yyyy-mm-dd"). Each
+element may be a "Date", a "POSIXct", or a character string. Strings with
+a time are passed to CMR unchanged. Use "NA" or "" for an open-ended range.}
 
 \item{bounding_box}{c(lower_left_lon, lower_left_lat, upper_right_lon, upper_right_lat)}
 
