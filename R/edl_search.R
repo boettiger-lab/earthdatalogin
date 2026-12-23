@@ -237,9 +237,20 @@ edl_extract_urls <- function(items) {
   # A granule may carry multiple data assets (e.g. one tif per band), so map
   # over granules and flatten -- map_chr would error on the >1 case (#15).
   urls <- purrr::map(all_links, function(links) {
+    href <- purrr::map_chr(links, "href", .default = "")
+    is_checksum <- grepl("\\.(md5|sha1|sha256|sha512)$",
+                         sub("\\?.*$", "", href), ignore.case = TRUE)
     is_data <-
-      grepl("Download", purrr::map_chr(links, "title", .default="")) &
-      grepl("\\/data#", purrr::map_chr(links, "rel", .default=""))
+      # A granule's own data files are its "data#" links. Don't rely on link
+      # titles as some provides don't use title (e.g., ATL06.007 from NSIDC).
+      grepl("\\/data#$", purrr::map_chr(links, "rel", .default = "")) &
+      # Some providers copy the collection's links into each granule
+      # and marks them `inherited` (e.g., VJ102IMG from LAADS). We skip those.
+      !purrr::map_lgl(links, function(l) isTRUE(l$inherited)) &
+      # Some providers also list checksum files such as "*.sha256"
+      # as data links (e.g., DeltaX_Turbidity_Data_V4_2241 from ORNL DAAC).
+      # We skip those below.
+      !is_checksum
 
     purrr::map_chr(links[is_data], "href")
   })
