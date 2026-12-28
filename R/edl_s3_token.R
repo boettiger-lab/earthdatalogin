@@ -132,10 +132,24 @@ edl_s3_token <- function(daac = "https://data.lpdaac.earthdatacloud.nasa.gov",
 
 
 #' Replace https URLs with S3 URIs
+#'
+#' **NOTE**: NASA EarthData accepts S3 requests only from compute inside the
+#' AWS `us-west-2` region. Users are strongly encouraged to use the https URL
+#' with [edl_netrc()] instead, which works from any machine, including machines
+#' inside `us-west-2`, and does not require paying for AWS compute.
+#'
+#' This function removes the protocol and domain name from the URL and adds
+#' `prefix`. The result is correct only when the path of the https URL begins
+#' with the name of the S3 bucket, as it does for LP DAAC data. For some other
+#' collections, such as GPM IMERG from GES DISC, the bucket name does not
+#' appear in the https URL and the resulting address is wrong. The function
+#' does not check for this.
+#'
 #' @param href a https URL from an EarthData Cloud address
 #' @param prefix the preferred s3 prefix, e.g. `s3://` (understood by gdalcubes),
 #' or `/vsis3`, for terra/stars/sf or other GDAL-based interfaces.
-#' @return a URI that strips basename and protocol and appends prefix
+#' @return a URI with the protocol and domain name of `href` replaced by `prefix`
+#' @seealso [edl_netrc()] for https access from any machine
 #' @export
 #' @examples
 #' href <- lpdacc_example_url()

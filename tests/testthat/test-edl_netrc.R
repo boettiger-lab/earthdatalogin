@@ -57,6 +57,24 @@ test_that("edl_netrc", {
   edl_unset_netrc()
 })
 
+test_that("part of a file can be read over https", {
+  skip_online()
+  skip_if_no_edl_credentials()
+
+  # The example in vignettes/motivations.Rmd, which is not evaluated there
+  edl_netrc()
+  url <- paste0("https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/",
+                "HLSL30.020/HLS.L30.T56JKT.2023246T235950.v2.0/",
+                "HLS.L30.T56JKT.2023246T235950.v2.0.SAA.tif")
+  r <- terra::rast(url, vsi = TRUE)
+  center <- terra::crop(r, terra::ext(r) / 20)
+
+  expect_true(terra::hasValues(center))
+  expect_gt(terra::ncell(center), 0)
+  expect_lt(terra::ncell(center), terra::ncell(r) / 100)
+
+  edl_unset_netrc()
+})
 
 test_that("netcdf access", {
   skip_online()
