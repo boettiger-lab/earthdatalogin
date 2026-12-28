@@ -73,7 +73,8 @@ common formats, including netcdf, Zarr, hdf5, hdf4, and COGs.</p>
 <p>(Right now these are somewhat generic examples, not necessarily based
 on NASA’s EarthData sources and therefore not requiring authentication,
 but the workflow should be identical after calling
-<code><a href="../reference/edl_set_token.html">edl_set_token()</a></code>)</p>
+<code><a href="../reference/edl_netrc.html">edl_netrc()</a></code>. All of the https examples work from any
+machine with a network connection.)</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-spatial.github.io/stars/" class="external-link">stars</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rspatial.org/" class="external-link">terra</a></span><span class="op">)</span></span></code></pre></div>
@@ -94,7 +95,11 @@ but the workflow should be identical after calling
 <span><span class="co">#&gt; source      : air_pressure_at_mean_sea_level.nc </span></span>
 <span><span class="co">#&gt; names       : air_p~vel_1, air_p~vel_2, air_p~vel_3, air_p~vel_4, air_p~vel_5, air_p~vel_6, ... </span></span>
 <span><span class="co">#&gt; unit        :          Pa,          Pa,          Pa,          Pa,          Pa,          Pa, ...</span></span></code></pre></div>
-<p>Cloud read of the same data, over S3 protocol:</p>
+<p>Cloud read of the same data, over S3 protocol. This works from any
+machine because the ERA5 bucket allows anonymous public access. NASA’s
+EarthData buckets do not: they accept S3 requests only from compute
+inside the AWS <code>us-west-2</code> region, so use https for NASA
+data.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Sys.setenv.html" class="external-link">Sys.setenv</a></span><span class="op">(</span><span class="st">"AWS_NO_SIGN_REQUEST"</span><span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">s3uri</span> <span class="op">&lt;-</span> <span class="st">"s3://era5-pds/1979/01/data/air_pressure_at_mean_sea_level.nc"</span></span>

@@ -149,9 +149,16 @@ plot of chunk unnamed-chunk-8
 
 ## Comparison
 
-Direct AWS Access via element84 STAC collection. Does not include
-harmonized sentinel-landsat yet, but is remarkably faster than NASA’s
-AWS access via earthdatalogin redirections.
+The same approach works with other providers. This example uses the
+Sentinel-2 collection from the Element 84 STAC catalog, which requires
+no authentication. These files are also read over https range requests,
+so this code does not require AWS compute either.
+
+The two timings are not a direct comparison of the providers, because
+the collections differ in their images and cloud masks, and the two
+cubes use different extents and resampling. NASA’s https access also
+passes through additional redirects for authentication, which can add
+some time to each request.
 
 ``` r
 items <-

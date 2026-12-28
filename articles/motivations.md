@@ -72,8 +72,8 @@ NASA EarthData has taken a somewhat novel approach to this situation. To
 allow users to access these publicly funded data resources without
 paying Amazon for the privilege, NASA has created an EarthDataLogin
 system that routes public https requests to these data products through
-a system of redirects in a CloudFlare content distribution network.
-Adding this extra routing gives NASA a mechanism for imposing
+a system of redirects in Amazon’s CloudFront content distribution
+network. Adding this extra routing gives NASA a mechanism for imposing
 rate-limits – reducing egress costs by throttling the rate or amount of
 data any one user can access. (AWS does not offer data providers the
 ability to set such rate limits directly.) This routing requires users
@@ -87,17 +87,46 @@ using a `.netrc` file). Another uses a `Bearer <token>` in the request
 header, an authentication mechanism introduced by [HTTP OAuth
 2.0](https://datatracker.ietf.org/doc/html/rfc6750).
 
-If users are willing to pay Amazon for compute inside `us-west-2`, they
-can take advantage of extremely fast network without paying egress
-charges (since no data egress occurs.) Perhaps surprisingly, this
-internal access still requires authentication to generate AWS access
-tokens (an id, secret token, and a session token). These tokens will
-only work from compute inside the AWS data center – trying to use these
-tokens from other machines will throw an Access Denied error. More
-inconveniently, these tokens are specific to each of NASA’s 12 different
-DAACs (despite all 12 DAACs using us-west-2 to host their data. This
-gives the DAACs some insight into use statistics that could also be
-obtained by the S3 logs anyway). Most inconveniently of all, these
-tokens **expire after one hour** and must be renewed, potentially
-interrupting precisely the kind of intensive, long-running computations
-a user would want to be inside the local area network to run.
+For example, this code reads one of NASA’s cloud-hosted files over
+https. It runs on a laptop, a university server, or a virtual machine in
+any cloud, and requires only a free Earthdata Login account:
+
+``` r
+
+library(earthdatalogin)
+edl_netrc()
+
+url <- paste0("https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/",
+              "HLSL30.020/HLS.L30.T56JKT.2023246T235950.v2.0/",
+              "HLS.L30.T56JKT.2023246T235950.v2.0.SAA.tif")
+
+r <- terra::rast(url, vsi = TRUE)
+center <- terra::crop(r, terra::ext(r) / 20)
+```
+
+The call to
+[`rast()`](https://rspatial.github.io/terra/reference/rast.html) reads
+only the metadata, and
+[`crop()`](https://rdrr.io/pkg/gdalcubes/man/crop.html) reads only the
+blocks of the file that cover the requested area. Neither downloads the
+whole file.
+
+Users do not pay egress charges for this access, because NASA covers any
+that occur. The same https code also works on compute inside
+`us-west-2`, so there is no need to change it when moving between a
+laptop and AWS.
+
+NASA also permits direct access over the S3 protocol, but only from
+compute inside `us-west-2`, which users typically must rent from Amazon.
+Perhaps surprisingly, this internal access still requires authentication
+to generate AWS access tokens (an id, secret token, and a session
+token). These tokens will only work from compute inside the AWS data
+center – trying to use these tokens from other machines will throw an
+Access Denied error. More inconveniently, these tokens are specific to
+each of NASA’s 12 different DAACs (despite all 12 DAACs using us-west-2
+to host their data. This gives the DAACs some insight into use
+statistics that could also be obtained by the S3 logs anyway). Most
+inconveniently of all, these tokens **expire after one hour** and must
+be renewed, potentially interrupting precisely the kind of intensive,
+long-running computations a user would want to be inside the local area
+network to run.

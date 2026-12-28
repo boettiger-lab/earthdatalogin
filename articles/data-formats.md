@@ -6,7 +6,9 @@ common formats, including netcdf, Zarr, hdf5, hdf4, and COGs.
 (Right now these are somewhat generic examples, not necessarily based on
 NASA’s EarthData sources and therefore not requiring authentication, but
 the workflow should be identical after calling
-[`edl_set_token()`](https://boettiger-lab.github.io/earthdatalogin/reference/edl_set_token.md))
+[`edl_netrc()`](https://boettiger-lab.github.io/earthdatalogin/reference/edl_netrc.md).
+All of the https examples work from any machine with a network
+connection.)
 
 ``` r
 
@@ -34,7 +36,10 @@ r
 #> unit        :          Pa,          Pa,          Pa,          Pa,          Pa,          Pa, ...
 ```
 
-Cloud read of the same data, over S3 protocol:
+Cloud read of the same data, over S3 protocol. This works from any
+machine because the ERA5 bucket allows anonymous public access. NASA’s
+EarthData buckets do not: they accept S3 requests only from compute
+inside the AWS `us-west-2` region, so use https for NASA data.
 
 ``` r
 

@@ -135,8 +135,8 @@ distinguish this from a provider-pays contract).</p>
 To allow users to access these publicly funded data resources without
 paying Amazon for the privilege, NASA has created an EarthDataLogin
 system that routes public https requests to these data products through
-a system of redirects in a CloudFlare content distribution network.
-Adding this extra routing gives NASA a mechanism for imposing
+a system of redirects in Amazon’s CloudFront content distribution
+network. Adding this extra routing gives NASA a mechanism for imposing
 rate-limits – reducing egress costs by throttling the rate or amount of
 data any one user can access. (AWS does not offer data providers the
 ability to set such rate limits directly.) This routing requires users
@@ -150,16 +150,35 @@ using a <code>.netrc</code> file). Another uses a
 <code>Bearer &lt;token&gt;</code> in the request header, an
 authentication mechanism introduced by <a href="https://datatracker.ietf.org/doc/html/rfc6750" class="external-link">HTTP OAuth
 2.0</a>.</p>
-<p>If users are willing to pay Amazon for compute inside
-<code>us-west-2</code>, they can take advantage of extremely fast
-network without paying egress charges (since no data egress occurs.)
-Perhaps surprisingly, this internal access still requires authentication
-to generate AWS access tokens (an id, secret token, and a session
-token). These tokens will only work from compute inside the AWS data
-center – trying to use these tokens from other machines will throw an
-Access Denied error. More inconveniently, these tokens are specific to
-each of NASA’s 12 different DAACs (despite all 12 DAACs using us-west-2
-to host their data. This gives the DAACs some insight into use
+<p>For example, this code reads one of NASA’s cloud-hosted files over
+https. It runs on a laptop, a university server, or a virtual machine in
+any cloud, and requires only a free Earthdata Login account:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://boettiger-lab.github.io/earthdatalogin/">earthdatalogin</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/edl_netrc.html">edl_netrc</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">url</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/"</span>,</span>
+<span>              <span class="st">"HLSL30.020/HLS.L30.T56JKT.2023246T235950.v2.0/"</span>,</span>
+<span>              <span class="st">"HLS.L30.T56JKT.2023246T235950.v2.0.SAA.tif"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span><span class="va">url</span>, vsi <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">center</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/crop.html" class="external-link">crop</a></span><span class="op">(</span><span class="va">r</span>, <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/ext.html" class="external-link">ext</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span> <span class="op">/</span> <span class="fl">20</span><span class="op">)</span></span></code></pre></div>
+<p>The call to <code><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast()</a></code> reads only the metadata, and
+<code><a href="https://rdrr.io/pkg/gdalcubes/man/crop.html" class="external-link">crop()</a></code> reads only the blocks of the file that cover the
+requested area. Neither downloads the whole file.</p>
+<p>Users do not pay egress charges for this access, because NASA covers
+any that occur. The same https code also works on compute inside
+<code>us-west-2</code>, so there is no need to change it when moving
+between a laptop and AWS.</p>
+<p>NASA also permits direct access over the S3 protocol, but only from
+compute inside <code>us-west-2</code>, which users typically must rent
+from Amazon. Perhaps surprisingly, this internal access still requires
+authentication to generate AWS access tokens (an id, secret token, and a
+session token). These tokens will only work from compute inside the AWS
+data center – trying to use these tokens from other machines will throw
+an Access Denied error. More inconveniently, these tokens are specific
+to each of NASA’s 12 different DAACs (despite all 12 DAACs using
+us-west-2 to host their data. This gives the DAACs some insight into use
 statistics that could also be obtained by the S3 logs anyway). Most
 inconveniently of all, these tokens <strong>expire after one
 hour</strong> and must be renewed, potentially interrupting precisely

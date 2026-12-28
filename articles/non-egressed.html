@@ -71,11 +71,14 @@
 <p>If you have access to machine running inside Amazon
 <code>us-west-2</code> (e.g. a NASA <a href="https://nasa-openscapes.github.io/" class="external-link">Openscapes</a> JupyterHub or
 the ability to create a VM in EC2 using this compute region), you will
-be able to access NOAA EarthData using the S3 interface. This may offer
-slightly better performance than using the universal https interface
-which routes data through a proxy, but is rarely necessary. This
-approach is documented only for the sake of completeness. Use the http
-interface whenever possible!</p>
+be able to access NASA EarthData using the S3 interface. This is never
+required. Calling <code><a href="../reference/edl_netrc.html">edl_netrc()</a></code> and reading the data over
+https works from any machine, including machines inside
+<code>us-west-2</code>, and S3 access offers essentially no performance
+advantage. Code that uses S3 access can be reproduced only by users with
+compute inside <code>us-west-2</code>, so there is no reason to rent AWS
+compute for the sake of S3 access. This approach is documented only for
+the sake of completeness. Use the https interface whenever possible!</p>
 <p>(In future, this mechanism may also work with private S3 credentials
 in a ‘requester-pays’ model, charging for data egress rather than
 compute. For more context on access mechanisms for NASA EarthData see
@@ -138,9 +141,13 @@ object as https URLs. While these are ideal for the bearer token access,
 we want to convert these to S3-style addresses. The function
 <code><a href="https://rdrr.io/pkg/gdalcubes/man/stac_image_collection.html" class="external-link">gdalcubes::stac_image_collection()</a></code> actually takes an
 optional argument for how URLs should be handled. The helper function
-<code><a href="../reference/edl_as_s3.html">edl_as_s3()</a></code> provides a convenient way to do this (a trivial
-step, we just remove the domain name and replace it with GDAL’s S3
-prefix, <code>/vsis3</code>):</p>
+<code><a href="../reference/edl_as_s3.html">edl_as_s3()</a></code> provides a convenient way to do this by
+removing the domain name and replacing it with GDAL’s S3 prefix,
+<code>/vsis3</code>. This is correct only when the path of the https URL
+begins with the name of the S3 bucket, as it does for the LP DAAC
+collection used here. For some other collections, such as GPM IMERG from
+GES DISC, the bucket name does not appear in the https URL and the
+resulting address is wrong:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">col</span> <span class="op">&lt;-</span> </span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/gdalcubes/man/stac_image_collection.html" class="external-link">stac_image_collection</a></span><span class="op">(</span><span class="va">items</span><span class="op">$</span><span class="va">features</span>, </span>
