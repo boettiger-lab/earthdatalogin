@@ -7,9 +7,10 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-If you have access to machine running inside Amazon `us-west-2` (e.g. a NASA [Openscapes](https://nasa-openscapes.github.io/) JupyterHub or the ability to create a VM in EC2 using this compute region), you will be able to access NOAA EarthData using the S3 interface.
-This may offer slightly better performance than using the universal https interface which routes data through a proxy, but is rarely necessary.  This approach is documented only for the sake of completeness. 
-Use the http interface whenever possible!
+If you have access to machine running inside Amazon `us-west-2` (e.g. a NASA [Openscapes](https://nasa-openscapes.github.io/) JupyterHub or the ability to create a VM in EC2 using this compute region), you will be able to access NASA EarthData using the S3 interface.
+This is never required. Calling `edl_netrc()` and reading the data over https works from any machine, including machines inside `us-west-2`, and S3 access offers essentially no performance advantage. Code that uses S3 access can be reproduced only by users with compute inside `us-west-2`, so there is no reason to rent AWS compute for the sake of S3 access.
+This approach is documented only for the sake of completeness. 
+Use the https interface whenever possible!
 
 (In future, this mechanism may also work with private S3 credentials in a 'requester-pays' model, charging for data egress rather than compute.  For more context on access mechanisms for NASA EarthData see the [motivations](https://boettiger-lab.github.io/earthdatalogin/articles/motivations.html) vignette). 
 
@@ -79,7 +80,7 @@ items <- stac("https://cmr.earthdata.nasa.gov:443/search/stac/LPCLOUD") |>
 The STAC search returns item metadata including links to the data object as https URLs.
 While these are ideal for the bearer token access, we want to convert these to S3-style addresses.
 The function `gdalcubes::stac_image_collection()` actually takes an optional argument for how URLs should be handled. 
-The helper function `edl_as_s3()` provides a convenient way to do this (a trivial step, we just remove the domain name and replace it with GDAL's S3 prefix, `/vsis3`):
+The helper function `edl_as_s3()` provides a convenient way to do this by removing the domain name and replacing it with GDAL's S3 prefix, `/vsis3`. This is correct only when the path of the https URL begins with the name of the S3 bucket, as it does for the LP DAAC collection used here. For some other collections, such as GPM IMERG from GES DISC, the bucket name does not appear in the https URL and the resulting address is wrong:
 
 
 ```{r}
