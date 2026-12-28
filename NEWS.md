@@ -1,3 +1,17 @@
+# earthdatalogin (development version)
+
+## Minor improvements and fixes
+
+* `edl_extract_urls()` (and `edl_search(parse_results = TRUE)`) now return the
+  data URLs of granules whose links have no title, such as ATL06 version 7 and
+  VJ102IMG. Previously these searches returned no URLs. Links that a granule
+  inherits from its collection are skipped, and checksum files such as
+  `*.sha256` are no longer returned (#45, #46, @rupesh2).
+
+* The examples for `edl_search()` and `edl_extract_urls()` now use
+  `parse_results`. They used `parse_urls`, which is not an argument and which
+  CMR rejects.
+
 # earthdatalogin 0.0.7
 
 ## Breaking changes

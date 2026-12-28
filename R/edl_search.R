@@ -40,7 +40,7 @@
 #' items <- edl_search(short_name = "MUR-JPL-L4-GLOB-v4.1",
 #'                    temporal = c("2002-01-01", "2021-12-31"),
 #'                    recurse = TRUE,
-#'                    parse_urls = TRUE)
+#'                    parse_results = FALSE)
 #'
 #' urls <- edl_extract_urls(items)
 #'
@@ -228,7 +228,7 @@ print.cmr_items <- function(x, ...) {
 #'
 #' items <- edl_search(short_name = "MUR-JPL-L4-GLOB-v4.1",
 #'                    temporal = c("2020-01-01", "2021-12-31"),
-#'                    parse_urls = FALSE)
+#'                    parse_results = FALSE)
 #'
 #' urls <- edl_extract_urls(items)
 #'
@@ -242,7 +242,7 @@ edl_extract_urls <- function(items) {
                          sub("\\?.*$", "", href), ignore.case = TRUE)
     is_data <-
       # A granule's own data files are its "data#" links. Don't rely on link
-      # titles as some provides don't use title (e.g., ATL06.007 from NSIDC).
+      # titles as some providers don't use title (e.g., ATL06.007 from NSIDC).
       grepl("\\/data#$", purrr::map_chr(links, "rel", .default = "")) &
       # Some providers copy the collection's links into each granule
       # and marks them `inherited` (e.g., VJ102IMG from LAADS). We skip those.
