@@ -129,3 +129,30 @@ test_that("edl_extract_urls flattens multi-asset granules (#15)", {
                        "https://example.org/a_B02.tif",
                        "https://example.org/b_B01.tif"))
 })
+
+test_that("edl_extract_urls selects a granule's own data links (#45)", {
+  # No network: links follow the structure of CMR granule responses.
+  link <- function(href, rel = "data#", ...) {
+    list(rel = paste0("http://esipfed.org/ns/fedsearch/1.1/", rel),
+         href = href, ...)
+  }
+  items <- list(
+    # data links with no title, plus links inherited from the collection
+    list(links = list(link("https://example.org/a.h5"),
+                      link("s3://bucket/a.h5", rel = "s3#"),
+                      link("https://example.org/a.jpg", rel = "browse#"),
+                      link("https://example.org/collection/",
+                           inherited = TRUE))),
+    # checksum files listed as data links
+    list(links = list(link("https://example.org/b.csv",
+                           title = "Download b.csv"),
+                      link("https://example.org/b.csv.sha256",
+                           title = "Download b.csv.sha256"),
+                      link("https://example.org/b.csv.MD5?token=1"))),
+    # a granule with no data links contributes nothing
+    list(links = list(link("https://example.org/c.xml", rel = "metadata#")))
+  )
+
+  expect_equal(edl_extract_urls(items),
+               c("https://example.org/a.h5", "https://example.org/b.csv"))
+})
