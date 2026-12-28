@@ -27,7 +27,7 @@ if (FALSE) { # interactive()
 
 items <- edl_search(short_name = "MUR-JPL-L4-GLOB-v4.1",
                    temporal = c("2020-01-01", "2021-12-31"),
-                   parse_urls = FALSE)
+                   parse_results = FALSE)
 
 urls <- edl_extract_urls(items)
 }

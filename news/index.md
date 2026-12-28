@@ -1,6 +1,29 @@
 # Changelog
 
+## earthdatalogin (development version)
+
+### Minor improvements and fixes
+
+- [`edl_extract_urls()`](https://boettiger-lab.github.io/earthdatalogin/reference/edl_extract_urls.md)
+  (and `edl_search(parse_results = TRUE)`) now return the data URLs of
+  granules whose links have no title, such as ATL06 version 7 and
+  VJ102IMG. Previously these searches returned no URLs. Links that a
+  granule inherits from its collection are skipped, and checksum files
+  such as `*.sha256` are no longer returned
+  ([\#45](https://github.com/boettiger-lab/earthdatalogin/issues/45),
+  [\#46](https://github.com/boettiger-lab/earthdatalogin/issues/46),
+  [@rupesh2](https://github.com/rupesh2)).
+
+- The examples for
+  [`edl_search()`](https://boettiger-lab.github.io/earthdatalogin/reference/edl_search.md)
+  and
+  [`edl_extract_urls()`](https://boettiger-lab.github.io/earthdatalogin/reference/edl_extract_urls.md)
+  now use `parse_results`. They used `parse_urls`, which is not an
+  argument and which CMR rejects.
+
 ## earthdatalogin 0.0.7
+
+CRAN release: 2026-12-19
 
 ### Breaking changes
 
