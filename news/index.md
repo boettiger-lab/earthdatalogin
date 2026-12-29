@@ -21,6 +21,14 @@
   now use `parse_results`. They used `parse_urls`, which is not an
   argument and which CMR rejects.
 
+- The documentation of
+  [`edl_as_s3()`](https://boettiger-lab.github.io/earthdatalogin/reference/edl_as_s3.md)
+  now explains that NASA’s S3 addresses work only inside AWS
+  `us-west-2`, that https access works from any machine, and that the
+  function gives a wrong address when the bucket name is not part of the
+  https URL
+  ([\#47](https://github.com/boettiger-lab/earthdatalogin/issues/47)).
+
 ## earthdatalogin 0.0.7
 
 CRAN release: 2026-12-19
