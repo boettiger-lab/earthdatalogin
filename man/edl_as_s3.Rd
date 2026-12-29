@@ -13,12 +13,26 @@ edl_as_s3(href, prefix = "s3://")
 or \verb{/vsis3}, for terra/stars/sf or other GDAL-based interfaces.}
 }
 \value{
-a URI that strips basename and protocol and appends prefix
+a URI with the protocol and domain name of \code{href} replaced by \code{prefix}
 }
 \description{
-Replace https URLs with S3 URIs
+\strong{NOTE}: NASA EarthData accepts S3 requests only from compute inside the
+AWS \code{us-west-2} region. Users are strongly encouraged to use the https URL
+with \code{\link[=edl_netrc]{edl_netrc()}} instead, which works from any machine, including machines
+inside \code{us-west-2}, and does not require paying for AWS compute.
+}
+\details{
+This function removes the protocol and domain name from the URL and adds
+\code{prefix}. The result is correct only when the path of the https URL begins
+with the name of the S3 bucket, as it does for LP DAAC data. For some other
+collections, such as GPM IMERG from GES DISC, the bucket name does not
+appear in the https URL and the resulting address is wrong. The function
+does not check for this.
 }
 \examples{
 href <- lpdacc_example_url()
 edl_as_s3(href)
+}
+\seealso{
+\code{\link[=edl_netrc]{edl_netrc()}} for https access from any machine
 }

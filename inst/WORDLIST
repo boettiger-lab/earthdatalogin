@@ -1,6 +1,7 @@
 ATL
 Auth
 Bugfix
+CloudFront
 CMD
 CMR
 CMR's
@@ -20,6 +21,8 @@ EarthDataLogin
 Earthdata
 GDAL
 GDAL's
+GES
+GPM
 GRIB
 GeoTIFF
 Geotiff
@@ -27,6 +30,8 @@ HDF
 HLS
 HLSL
 HTTPS
+IMERG
+IMG
 JupyterHub
 LPDAAC
 MODIS
